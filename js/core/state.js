@@ -151,8 +151,17 @@
         dust: hit.dust || 0,
         srTickets: hit.srTickets || 0
       });
+
+      var granted = [];
+      (hit.cards || []).forEach(function (id) {
+        var card = Game.getCard(id);
+        if (!card) return;
+        this.grantCard(card);
+        granted.push(card);
+      }, this);
+
       this.commit();
-      return { ok: true, reward: hit };
+      return { ok: true, reward: hit, cards: granted };
     },
 
     setReducedMotion: function (on) {

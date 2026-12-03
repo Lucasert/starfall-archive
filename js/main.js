@@ -63,7 +63,7 @@
         '<div class="hero-copy">' +
           '<span class="tag">本地抽卡 · 收集图鉴</span>' +
           '<h2 class="hero-title">与星辰<br>久别重逢</h2>' +
-          '<p class="hero-desc">四十位来自历史与幻想的身影沉眠于星屑之海。打开网页，签到、召唤、点亮属于你的那本图鉴。</p>' +
+          '<p class="hero-desc">' + Game.CARDS.length + ' 位来自历史与幻想的身影沉眠于星屑之海。打开网页，签到、召唤、点亮属于你的那本图鉴。</p>' +
           '<div class="hero-actions">' +
             '<button class="btn btn-primary" type="button" data-nav="gacha">前往召唤</button>' +
             '<button class="btn" type="button" data-nav="signin">今日打卡</button>' +
@@ -132,7 +132,7 @@
           '<div class="ctrl"><button class="btn btn-sm" type="button" data-action="exchange"' + (canExchange ? '' : ' disabled') + '>兑换 1 券</button></div>' +
         '</div>' +
         '<div class="setting-row">' +
-          '<div><h3>兑换码</h3><p>输入兑换码领取召唤券、星石与星尘（已兑换 ' + usedCodes + ' / ' + CONFIG.redeemCodes.length + ' 个）</p></div>' +
+          '<div><h3>兑换码</h3><p>输入兑换码领取召唤券、星石、星尘或角色卡（已兑换 ' + usedCodes + ' / ' + CONFIG.redeemCodes.length + ' 个）</p></div>' +
           '<div class="ctrl redeem-ctrl">' +
             '<input class="input" id="redeem-input" type="text" placeholder="输入兑换码" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="兑换码">' +
             '<button class="btn btn-sm btn-primary" type="button" data-action="redeem">兑换</button>' +
@@ -202,6 +202,9 @@
       if (r.gems) parts.push('星石 ×' + r.gems);
       if (r.dust) parts.push('星尘 ×' + r.dust);
       if (r.srTickets) parts.push('稀有券 ×' + r.srTickets);
+      if (res.cards && res.cards.length) {
+        parts.push('角色卡 ' + res.cards.map(function (card) { return '「' + card.name + '」'; }).join('、'));
+      }
       ui.toast('兑换成功：' + parts.join('，'));
       redeemInput.value = '';
       refresh();

@@ -87,13 +87,14 @@
       { day: 7, tickets: 3, gems: 500, srTickets: 1 }
     ],
 
-    /* 兑换码：每个码仅可使用一次，大小写不敏感 */
+    /* 兑换码：每个码仅可使用一次，大小写不敏感；cards 为直接发放的角色卡 id */
     redeemCodes: [
       { code: 'STARDUST',    tickets: 2, gems: 320, dust: 30 },
       { code: 'WELCOME2026', tickets: 1, gems: 160, dust: 20 },
       { code: 'TURBO',       tickets: 3, gems: 480, dust: 50 },
       { code: 'MOONLIGHT',   tickets: 2, gems: 200, dust: 40 },
-      { code: 'ARCHIVE40',   tickets: 2, gems: 320, dust: 60 }
+      { code: 'ARCHIVE40',   tickets: 2, gems: 320, dust: 60 },
+      { code: 'URGIFT',      cards: ['a-chuan', 'yin-di'] }
     ],
 
     /* 首页展示的卡池代表角色 */

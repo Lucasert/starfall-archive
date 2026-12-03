@@ -128,7 +128,7 @@
         '<div class="pool-copy">' +
           '<span class="tag">星屑降临 · 常驻</span>' +
           '<h2 class="pool-title">与星辰相逢</h2>' +
-          '<p class="pool-desc">四十位来自历史与幻想的身影，在星屑之海中等待回应。每一次召唤，都是一次久别重逢。</p>' +
+          '<p class="pool-desc">' + Game.CARDS.length + ' 位来自历史与幻想的身影，在星屑之海中等待回应。每一次召唤，都是一次久别重逢。</p>' +
           '<button class="link-btn" type="button" data-action="odds">查看概率公示</button>' +
         '</div>' +
         '<div class="pool-art">' + artHtml + '</div>' +
