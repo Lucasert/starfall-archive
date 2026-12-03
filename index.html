@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060811">
+  <title>星屑图鉴 · STARDUST ARCHIVE</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div class="bg-stars" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <div class="brand-text">
+          <h1 class="brand-title">星屑图鉴</h1>
+          <p class="brand-sub">STARDUST ARCHIVE</p>
+        </div>
+      </div>
+      <div class="wallet" id="wallet" aria-label="资源"></div>
+    </header>
+
+    <div class="storage-warning" id="storage-warning" hidden>
+      当前浏览器无法写入本地存档，本次进度不会被保存。
+    </div>
+
+    <main class="stage" id="stage">
+      <section class="view" id="view-home" data-view="home"></section>
+      <section class="view" id="view-gacha" data-view="gacha"></section>
+      <section class="view" id="view-collection" data-view="collection"></section>
+      <section class="view" id="view-signin" data-view="signin"></section>
+      <section class="view" id="view-settings" data-view="settings"></section>
+    </main>
+
+    <nav class="tabbar" id="tabbar" aria-label="主导航">
+      <button class="tab is-active" type="button" data-nav="home">
+        <span class="tab-icon" aria-hidden="true">⌂</span><span class="tab-label">首页</span>
+      </button>
+      <button class="tab" type="button" data-nav="gacha">
+        <span class="tab-icon" aria-hidden="true">✦</span><span class="tab-label">召唤</span>
+      </button>
+      <button class="tab" type="button" data-nav="collection">
+        <span class="tab-icon" aria-hidden="true">▤</span><span class="tab-label">图鉴</span>
+      </button>
+      <button class="tab" type="button" data-nav="signin">
+        <span class="tab-icon" aria-hidden="true">✓</span><span class="tab-label">打卡</span>
+        <span class="tab-dot" id="signin-dot" hidden></span>
+      </button>
+      <button class="tab" type="button" data-nav="settings">
+        <span class="tab-icon" aria-hidden="true">⚙</span><span class="tab-label">设置</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="modal" id="modal" hidden></div>
+  <div class="gacha-overlay" id="gacha-overlay" hidden></div>
+
+  <!-- 传统 script 方式加载，保证 file:// 双击可用（顺序不可调整） -->
+  <script src="js/data/config.js"></script>
+  <script src="js/data/cards.js"></script>
+  <script src="js/core/save.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/signin.js"></script>
+  <script src="js/core/gacha.js"></script>
+  <script src="js/ui/toast.js"></script>
+  <script src="js/ui/card.js"></script>
+  <script src="js/ui/gacha-view.js"></script>
+  <script src="js/ui/collection-view.js"></script>
+  <script src="js/ui/signin-view.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

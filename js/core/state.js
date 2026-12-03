@@ -1,0 +1,188 @@
+/* 玩家状态：资源、图鉴、保底、统计；统一通过 commit 落盘 */
+(function (Game) {
+  'use strict';
+
+  var CONFIG = Game.CONFIG;
+
+  var CARDS_BY_ID = {};
+  Game.CARDS.forEach(function (card) {
+    CARDS_BY_ID[card.id] = card;
+  });
+
+  Game.getCard = function (id) {
+    return CARDS_BY_ID[id] || null;
+  };
+
+  Game.CARDS_BY_ID = CARDS_BY_ID;
+
+  function defaults() {
+    var starter = CONFIG.starter;
+    return {
+      schemaVersion: CONFIG.schemaVersion,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      currency: {
+        tickets: starter.tickets,
+        gems: starter.gems,
+        dust: starter.dust,
+        srTickets: starter.srTickets
+      },
+      pity: {
+        ur: 0,
+        sr: 0
+      },
+      collection: {},
+      redeemed: {},
+      signin: {
+        lastDate: null,
+        cycleDay: 0,
+        streak: 0
+      },
+      stats: {
+        totalPulls: 0,
+        newCards: 0,
+        byRarity: {}
+      },
+      settings: {
+        reducedMotion: false
+      },
+      featuredId: CONFIG.featuredIds[0]
+    };
+  }
+
+  var state = {
+    data: null,
+    onChange: null,
+
+    init: function () {
+      this.data = Game.save.load(defaults());
+      this.applySettings();
+      return this.data;
+    },
+
+    commit: function (silent) {
+      Game.save.persist(this.data);
+      if (!silent && typeof this.onChange === 'function') {
+        this.onChange(this.data);
+      }
+      return this.data;
+    },
+
+    applySettings: function () {
+      var reduce = !!(this.data && this.data.settings && this.data.settings.reducedMotion);
+      document.body.classList.toggle('reduce-motion', reduce);
+    },
+
+    addCurrency: function (delta) {
+      var c = this.data.currency;
+      c.tickets += delta.tickets || 0;
+      c.gems += delta.gems || 0;
+      c.dust += delta.dust || 0;
+      c.srTickets += delta.srTickets || 0;
+      if (c.tickets < 0) c.tickets = 0;
+      if (c.gems < 0) c.gems = 0;
+      if (c.dust < 0) c.dust = 0;
+      if (c.srTickets < 0) c.srTickets = 0;
+    },
+
+    ownCount: function (id) {
+      return this.data.collection[id] || 0;
+    },
+
+    ownedDistinctCount: function () {
+      var collection = this.data.collection;
+      var n = 0;
+      for (var id in collection) {
+        if (Object.prototype.hasOwnProperty.call(collection, id) && collection[id] > 0) n++;
+      }
+      return n;
+    },
+
+    ownedTotalCount: function () {
+      var collection = this.data.collection;
+      var n = 0;
+      for (var id in collection) {
+        if (Object.prototype.hasOwnProperty.call(collection, id)) n += collection[id];
+      }
+      return n;
+    },
+
+    /* 获得一张卡：首次记录图鉴，重复则转星尘 */
+    grantCard: function (card) {
+      var count = this.data.collection[card.id] || 0;
+      if (count <= 0) {
+        this.data.collection[card.id] = 1;
+        this.data.stats.newCards += 1;
+        return { isNew: true, dust: 0, count: 1 };
+      }
+      this.data.collection[card.id] = count + 1;
+      var dust = CONFIG.dust[card.rarity] || 0;
+      this.data.currency.dust += dust;
+      return { isNew: false, dust: dust, count: count + 1 };
+    },
+
+    exchangeDust: function () {
+      var cost = CONFIG.exchange.dustCost;
+      if (this.data.currency.dust < cost) {
+        return { ok: false, error: '星尘不足' };
+      }
+      this.data.currency.dust -= cost;
+      this.data.currency.tickets += CONFIG.exchange.ticketGain;
+      this.commit();
+      return { ok: true };
+    },
+
+    /* 兑换码：成功发放奖励并记录，失败返回原因 */
+    redeemCode: function (input) {
+      var code = String(input || '').trim().toUpperCase();
+      if (!code) return { ok: false, error: '请输入兑换码' };
+
+      var hit = null;
+      CONFIG.redeemCodes.forEach(function (c) {
+        if (c.code === code) hit = c;
+      });
+      if (!hit) return { ok: false, error: '兑换码无效' };
+      if (this.data.redeemed[hit.code]) return { ok: false, error: '该兑换码已使用过' };
+
+      this.data.redeemed[hit.code] = Date.now();
+      this.addCurrency({
+        tickets: hit.tickets || 0,
+        gems: hit.gems || 0,
+        dust: hit.dust || 0,
+        srTickets: hit.srTickets || 0
+      });
+      this.commit();
+      return { ok: true, reward: hit };
+    },
+
+    setReducedMotion: function (on) {
+      this.data.settings.reducedMotion = !!on;
+      this.applySettings();
+      this.commit();
+    },
+
+    reset: function () {
+      Game.save.clear();
+      this.data = defaults();
+      Game.save.persist(this.data);
+      this.applySettings();
+      if (typeof this.onChange === 'function') this.onChange(this.data);
+      return this.data;
+    },
+
+    importData: function (raw) {
+      var merged = Game.save.mergeDefaults(raw, defaults());
+      merged.schemaVersion = CONFIG.schemaVersion;
+      this.data = merged;
+      this.applySettings();
+      this.commit();
+      return merged;
+    },
+
+    exportData: function () {
+      return Game.save.exportJSON(this.data);
+    }
+  };
+
+  Game.state = state;
+})(window.Game = window.Game || {});

@@ -1,0 +1,343 @@
+/* ============ 稀有度主题色 ============ */
+.rarity-ur      { --rc: var(--r-ur); }
+.rarity-ssr     { --rc: var(--r-ssr); }
+.rarity-sr      { --rc: var(--r-sr); }
+.rarity-red     { --rc: var(--r-red); }
+.rarity-orange  { --rc: var(--r-orange); }
+.rarity-yellow  { --rc: var(--r-yellow); }
+.rarity-green   { --rc: var(--r-green); }
+.rarity-cyan    { --rc: var(--r-cyan); }
+.rarity-blue    { --rc: var(--r-blue); }
+.rarity-purple  { --rc: var(--r-purple); }
+
+/* ============ 卡面 ============ */
+.card {
+  --rc: var(--r-purple);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0b1120;
+  border: 1px solid color-mix(in srgb, var(--rc) 42%, transparent);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(0, 0, 0, 0.4) inset,
+    0 0 26px color-mix(in srgb, var(--rc) 16%, transparent);
+  color: var(--text);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.card {
+  cursor: pointer;
+}
+
+button.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.5),
+    0 0 34px color-mix(in srgb, var(--rc) 30%, transparent);
+}
+
+.card-media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(90% 80% at 50% 20%, color-mix(in srgb, var(--rc) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, #141c30, #0a0f1c);
+}
+
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+button.card:hover .card-img {
+  transform: scale(1.045);
+}
+
+.card-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 12px;
+  background:
+    radial-gradient(70% 55% at 50% 28%, color-mix(in srgb, var(--rc) 34%, transparent), transparent 72%),
+    linear-gradient(160deg, #182138, #090d18);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 5vw, 40px);
+  letter-spacing: 0.18em;
+  color: color-mix(in srgb, var(--rc) 82%, white);
+  text-shadow: 0 0 22px color-mix(in srgb, var(--rc) 55%, transparent);
+}
+
+.card.is-no-image .card-img {
+  display: none;
+}
+
+.card.is-no-image .card-fallback {
+  display: grid;
+}
+
+/* 底部渐变与信息 */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(4, 7, 15, 0.72) 52%, rgba(4, 7, 15, 0.95));
+}
+
+.card-meta {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding: 10px 11px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-name {
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.4vw, 16px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-title {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--rc) 65%, #cfd6ea);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 稀有度角标 */
+.card-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  color: #0b0f1a;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--rc) 78%, white), var(--rc));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--rc) 35%, transparent);
+}
+
+.card-owned {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #dfe6f7;
+  background: rgba(5, 8, 16, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.card-element {
+  position: absolute;
+  bottom: 58px;
+  right: 9px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--rc) 80%, white);
+  background: rgba(5, 8, 16, 0.6);
+  border: 1px solid color-mix(in srgb, var(--rc) 40%, transparent);
+}
+
+/* 高光扫过 */
+.card-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.16) 47%, transparent 58%);
+  transform: translateX(-120%);
+  opacity: 0;
+}
+
+.card.is-new .card-new {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 4;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #2a1d06;
+  background: linear-gradient(135deg, #ffe9b3, #e0ad4d);
+  box-shadow: 0 0 14px rgba(240, 200, 110, 0.5);
+}
+
+/* 稀有度强化 */
+.rarity-ur {
+  border-color: rgba(255, 216, 107, 0.7);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(255, 200, 90, 0.28),
+    0 0 0 1px rgba(255, 236, 180, 0.35) inset;
+}
+
+.rarity-ur::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 0;
+  border-radius: 16px;
+  padding: 1px;
+  background: conic-gradient(from 0deg, #ffd86b, #ff9de2, #7ab8ff, #8affc6, #ffd86b);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.9;
+  animation: spin-slow 6s linear infinite;
+  pointer-events: none;
+}
+
+.rarity-ssr {
+  border-color: rgba(255, 194, 71, 0.55);
+}
+
+.rarity-sr {
+  border-color: rgba(199, 156, 255, 0.5);
+}
+
+/* 未获得 */
+.card.is-locked {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.card.is-locked .card-img {
+  filter: grayscale(1) brightness(0.3) contrast(0.9);
+  opacity: 0.55;
+}
+
+.card.is-locked .card-fallback {
+  display: grid;
+  background: linear-gradient(160deg, #141a29, #0a0e18);
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 30px;
+  text-shadow: none;
+}
+
+.card.is-locked .card-name {
+  color: rgba(233, 237, 248, 0.5);
+}
+
+.card.is-locked .card-title {
+  color: rgba(141, 151, 180, 0.5);
+}
+
+/* ============ 翻牌结构 ============ */
+.flip-card {
+  perspective: 1200px;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.2, 0.72, 0.25, 1);
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.flip-front {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(65% 55% at 50% 42%, rgba(122, 162, 255, 0.22), transparent 70%),
+    linear-gradient(160deg, #18203a, #0a0f1e);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.55);
+}
+
+.flip-front::before {
+  content: "✦";
+  font-size: clamp(22px, 4vw, 32px);
+  color: rgba(242, 205, 123, 0.75);
+  text-shadow: 0 0 24px rgba(242, 205, 123, 0.5);
+  animation: mark-pulse 2.4s ease-in-out infinite;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+.flip-back .card {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+/* 结果卡片尺寸 */
+.result-grid .flip-card {
+  flex: 0 0 auto;
+  width: clamp(104px, 15vw, 148px);
+}
+
+@media (max-width: 720px) {
+  .result-grid .flip-card {
+    width: clamp(84px, 27vw, 110px);
+  }
+}
+
+/* 图鉴网格 */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 560px) {
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+    gap: 9px;
+  }
+}

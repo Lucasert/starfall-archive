@@ -1,0 +1,6 @@
+.trae/
+.trae-html-share-packages/
+.screenshots/
+*.log
+Thumbs.db
+.DS_Store
