@@ -542,7 +542,8 @@
 
     wrap.innerHTML =
       '<h3 class="modal-title">属性相克</h3>' +
-      '<p class="modal-sub">攻击克制目标伤害 ×1.30，攻击被克目标伤害 ×0.80。</p>' +
+      '<p class="modal-sub">攻击克制目标伤害 ×' + Game.CONFIG.gameplay.damage.counterBonus +
+        '，攻击被克目标伤害 ×' + Game.CONFIG.gameplay.damage.counterPenalty + '。</p>' +
       '<div class="relation-ring">' + ring + '</div>' +
       '<div class="relation-list">' + rows + '</div>';
 

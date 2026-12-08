@@ -1,4 +1,4 @@
-/* 角色卡数据：共 42 张（历史名人 + 原创虚构小人） */
+/* 角色卡数据：共 83 张（历史名人 + 原创虚构小人） */
 (function (Game) {
   'use strict';
 
@@ -273,6 +273,274 @@
       stats: { wis: 40, phy: 42, cha: 78, wil: 48, crf: 44, cou: 50, hrt: 82, lck: 66 },
       quote: '喵，意思你自己猜。',
       bio: '总蹲在巷口的少女，似乎真的听得懂每只流浪猫的抱怨，也总能把它们哄得服服帖帖。'
+    },
+
+    /* ================= SUPER 钻石 · 1 ================= */
+    {
+      id: 'cosmic-being', name: '宇宙人', title: '星海之外的来客', rarity: 'diamond', origin: 'fiction', element: '星', cls: 'star', role: 'assault',
+      stats: { wis: 100, phy: 100, cha: 100, wil: 100, crf: 100, cou: 100, hrt: 100, lck: 100 },
+      quote: '你们的星空，只是我走过的一条走廊。',
+      bio: '来自星海之外的存在。没有人知道它的真名，也没有人见过它的全貌；它把星系当作尘埃，把时间当作呼吸，偶尔降临时，只留下一句温和的问候。'
+    },
+
+    /* ================= UR · 新增 4 ================= */
+    {
+      id: 'newton', name: '牛顿', title: '万有引力', rarity: 'ur', origin: 'history', element: '星', cls: 'star', role: 'sage',
+      stats: { wis: 100, phy: 68, cha: 94, wil: 100, crf: 100, cou: 81, hrt: 72, lck: 85 },
+      quote: '如果说我看得更远，那是因为我站在巨人的肩上。',
+      bio: '英国物理学家、数学家。苹果落下的故事或许被后人添了颜色，但万有引力与三大运动定律，确实把天上的星与地上的物体写进了同一套语言。'
+    },
+    {
+      id: 'joan', name: '贞德', title: '奥尔良圣旗', rarity: 'ur', origin: 'history', element: '日', cls: 'sun', role: 'guard',
+      stats: { wis: 87, phy: 100, cha: 79, wil: 100, crf: 76, cou: 100, hrt: 91, lck: 67 },
+      quote: '旗帜在我手里，路就在脚下。',
+      bio: '法国民族英雄。农家少女披甲上马，在奥尔良城下举起旗帜，把一支疲惫的军队带向胜利，也把自己交给了信仰与火焰。'
+    },
+    {
+      id: 'arthur', name: '亚瑟·潘德拉贡', title: '永恒之王', rarity: 'ur', origin: 'fiction', element: '雷', cls: 'thunder', role: 'assault',
+      stats: { wis: 81, phy: 100, cha: 81, wil: 92, crf: 100, cou: 100, hrt: 62, lck: 84 },
+      quote: '王座不是终点，是守护的起点。',
+      bio: '传说中拔出石中剑的骑士之王。湖中剑与圆桌骑士围绕着他，而他始终相信，真正的王权应当用来守护，而不是占有。'
+    },
+    {
+      id: 'chang-e', name: '嫦娥', title: '广寒孤影', rarity: 'ur', origin: 'history', element: '月', cls: 'moon', role: 'assault',
+      stats: { wis: 72, phy: 100, cha: 75, wil: 100, crf: 100, cou: 100, hrt: 71, lck: 82 },
+      quote: '月宫很冷，但人间有灯。',
+      bio: '神话中的奔月者。她吞下仙药，飞向清冷的广寒宫，从此与人间隔着一层月光，却仍会在每个中秋夜里，听见地上的呼唤。'
+    },
+
+    /* ================= SSR · 新增 6 ================= */
+    {
+      id: 'confucius', name: '孔子', title: '万世师表', rarity: 'ssr', origin: 'history', element: '星', cls: 'star', role: 'support',
+      stats: { wis: 74, phy: 68, cha: 100, wil: 99, crf: 81, cou: 62, hrt: 100, lck: 76 },
+      quote: '学而不厌，诲人不倦。',
+      bio: '春秋时期思想家、教育家。他带着弟子周游列国，把礼与仁种进乱世，也让“有教无类”成为此后两千年的回响。'
+    },
+    {
+      id: 'turing', name: '图灵', title: '解码者', rarity: 'ssr', origin: 'history', element: '星', cls: 'star', role: 'sage',
+      stats: { wis: 100, phy: 63, cha: 93, wil: 88, crf: 100, cou: 74, hrt: 68, lck: 74 },
+      quote: '机器会思考吗？',
+      bio: '英国数学家、计算机科学先驱。他在二战中破译密码，也在纸上描绘出通用机器的轮廓，为数字世界写下第一行逻辑。'
+    },
+    {
+      id: 'curie', name: '居里夫人', title: '镭光', rarity: 'ssr', origin: 'history', element: '日', cls: 'sun', role: 'sage',
+      stats: { wis: 100, phy: 67, cha: 76, wil: 88, crf: 100, cou: 78, hrt: 69, lck: 82 },
+      quote: '我从不害怕，我只是好奇。',
+      bio: '波兰裔法国科学家。她在简陋的实验室里提炼出镭，让黑暗发出微光，也成为第一位两获诺贝尔奖的女性。'
+    },
+    {
+      id: 'columbus', name: '哥伦布', title: '远航者', rarity: 'ssr', origin: 'history', element: '海', cls: 'sea', role: 'assault',
+      stats: { wis: 66, phy: 100, cha: 73, wil: 93, crf: 94, cou: 100, hrt: 59, lck: 75 },
+      quote: '海平线之外，一定还有陆地。',
+      bio: '意大利航海家。他带着三艘船向西驶入未知，虽未抵达想象中的东方，却让两片大陆在历史中相遇。'
+    },
+    {
+      id: 'athena', name: '雅典娜', title: '智慧与战争', rarity: 'ssr', origin: 'fiction', element: '雷', cls: 'thunder', role: 'guard',
+      stats: { wis: 86, phy: 100, cha: 69, wil: 100, crf: 58, cou: 100, hrt: 86, lck: 61 },
+      quote: '真正的胜利，始于清醒的头脑。',
+      bio: '神话中的智慧与战争女神。她披甲执矛，也从宙斯额前诞生，提醒世人：战争需要勇气，更需要判断。'
+    },
+    {
+      id: 'candle', name: '守夜人·烛', title: '长夜微光', rarity: 'ssr', origin: 'fiction', element: '月', cls: 'moon', role: 'support',
+      stats: { wis: 81, phy: 70, cha: 100, wil: 93, crf: 77, cou: 60, hrt: 100, lck: 79 },
+      quote: '只要这盏灯还亮着，就有人能找到路。',
+      bio: '驻守北境灯塔的守夜人。他的灯油总比别人多备一罐，因为他相信，长夜里最贵的不是光，而是有人愿意等。'
+    },
+
+    /* ================= SR · 新增 10 ================= */
+    {
+      id: 'qu-yuan', name: '屈原', title: '江上问天', rarity: 'sr', origin: 'history', element: '海', cls: 'sea', role: 'support',
+      stats: { wis: 65, phy: 64, cha: 100, wil: 86, crf: 65, cou: 49, hrt: 100, lck: 63 },
+      quote: '路漫漫其修远兮，吾将上下而求索。',
+      bio: '战国诗人。他把理想写进《离骚》，把追问投向苍穹，最后抱石沉江，留下一个被粽叶与龙舟记住的名字。'
+    },
+    {
+      id: 'xin-qiji', name: '辛弃疾', title: '挑灯看剑', rarity: 'sr', origin: 'history', element: '雷', cls: 'thunder', role: 'assault',
+      stats: { wis: 61, phy: 100, cha: 60, wil: 70, crf: 87, cou: 100, hrt: 47, lck: 67 },
+      quote: '醉里挑灯看剑，梦回吹角连营。',
+      bio: '南宋词人、将领。他的词里有金戈铁马，也有灯火阑珊，一生想收复的山河，最终都落在了纸上。'
+    },
+    {
+      id: 'zhang-heng', name: '张衡', title: '浑天仪', rarity: 'sr', origin: 'history', element: '星', cls: 'star', role: 'sage',
+      stats: { wis: 100, phy: 59, cha: 68, wil: 80, crf: 100, cou: 68, hrt: 56, lck: 61 },
+      quote: '宇之表无极，宙之端无穷。',
+      bio: '东汉天文学家。他造浑天仪观测星象，也造地动仪等待大地深处那一声微弱的震动。'
+    },
+    {
+      id: 'hua-tuo', name: '华佗', title: '青囊', rarity: 'sr', origin: 'history', element: '森', cls: 'forest', role: 'support',
+      stats: { wis: 69, phy: 56, cha: 100, wil: 78, crf: 67, cou: 49, hrt: 100, lck: 73 },
+      quote: '医者，当先见人，后见病。',
+      bio: '东汉名医。他游走乡野，采药行针，提倡以五禽戏强身，一只青囊装着他未能传下的医书与太多救人的念头。'
+    },
+    {
+      id: 'xuanzang', name: '玄奘', title: '西行取经', rarity: 'sr', origin: 'history', element: '日', cls: 'sun', role: 'support',
+      stats: { wis: 68, phy: 56, cha: 97, wil: 83, crf: 62, cou: 56, hrt: 100, lck: 70 },
+      quote: '宁向西天一步死，不向东土一步生。',
+      bio: '唐代高僧。他独自西行五万里，穿越沙漠与雪山，带回六百余部经卷，也让一条求法之路被后人走了千年。'
+    },
+    {
+      id: 'don-quixote', name: '堂吉诃德', title: '风车骑士', rarity: 'sr', origin: 'fiction', element: '风', cls: 'wind', role: 'assault',
+      stats: { wis: 53, phy: 100, cha: 59, wil: 85, crf: 76, cou: 100, hrt: 46, lck: 73 },
+      quote: '纵然世界笑我，我也要举枪。',
+      bio: '沉迷骑士小说的老绅士。他把风车当作巨人，把旅店当作城堡，带着瘦马与忠仆，认真地扮演一个不存在的骑士。'
+    },
+    {
+      id: 'robin-hood', name: '罗宾汉', title: '绿林之箭', rarity: 'sr', origin: 'fiction', element: '风', cls: 'wind', role: 'assault',
+      stats: { wis: 58, phy: 100, cha: 56, wil: 81, crf: 78, cou: 100, hrt: 53, lck: 66 },
+      quote: '森林里的每一片叶子，都替穷人看着路。',
+      bio: '传说中劫富济贫的弓箭手。他藏在舍伍德森林的绿荫里，一支箭能射穿金币，也能射穿贵族的傲慢。'
+    },
+    {
+      id: 'erine', name: '蔷薇骑士·艾琳', title: '荆棘誓言', rarity: 'sr', origin: 'fiction', element: '森', cls: 'forest', role: 'guard',
+      stats: { wis: 66, phy: 100, cha: 59, wil: 100, crf: 52, cou: 88, hrt: 66, lck: 61 },
+      quote: '玫瑰有刺，骑士也有。',
+      bio: '守护蔷薇庭院的年轻骑士。她的盾牌上缠着带刺的藤蔓，温柔只留给愿意停下脚步的人。'
+    },
+    {
+      id: 'siren', name: '人鱼·塞壬', title: '深海歌喉', rarity: 'sr', origin: 'fiction', element: '海', cls: 'sea', role: 'support',
+      stats: { wis: 61, phy: 66, cha: 100, wil: 77, crf: 70, cou: 55, hrt: 100, lck: 63 },
+      quote: '听，海在唱歌。',
+      bio: '栖居在暗礁间的人鱼。她的歌声能让风暴暂时安静，也能让迷失的船员想起岸上那盏等他的灯。'
+    },
+    {
+      id: 'zero-dog', name: '机械犬·零式', title: '忠犬协议', rarity: 'sr', origin: 'fiction', element: '雷', cls: 'thunder', role: 'guard',
+      stats: { wis: 67, phy: 100, cha: 63, wil: 100, crf: 59, cou: 82, hrt: 72, lck: 49 },
+      quote: '目标确认：守护你。',
+      bio: '废弃军工厂里苏醒的机械犬。它记不得自己的编号，却牢牢记住了最后一个主人留下的指令：别让任何人受伤。'
+    },
+
+    /* ================= 红 · 新增 4 ================= */
+    {
+      id: 'laozi', name: '老子', title: '紫气东来', rarity: 'red', origin: 'history', element: '星', cls: 'star', role: 'sage',
+      stats: { wis: 100, phy: 56, cha: 70, wil: 70, crf: 100, cou: 60, hrt: 57, lck: 57 },
+      quote: '道可道，非常道。',
+      bio: '道家学派创始人。他骑青牛西出函谷关，留下一部五千言的《道德经》，然后消失在紫气里。'
+    },
+    {
+      id: 'caocao', name: '曹操', title: '乱世枭雄', rarity: 'red', origin: 'history', element: '雷', cls: 'thunder', role: 'assault',
+      stats: { wis: 49, phy: 100, cha: 60, wil: 71, crf: 77, cou: 100, hrt: 46, lck: 67 },
+      quote: '宁教我负天下人，休教天下人负我。',
+      bio: '东汉末年政治家、军事家。他在乱世中挟天子以令诸侯，也写得出“对酒当歌，人生几何”的苍凉。'
+    },
+    {
+      id: 'diaochan', name: '貂蝉', title: '月下舞', rarity: 'red', origin: 'history', element: '月', cls: 'moon', role: 'support',
+      stats: { wis: 56, phy: 59, cha: 100, wil: 77, crf: 68, cou: 50, hrt: 100, lck: 60 },
+      quote: '一舞倾城，也倾得了局。',
+      bio: '传说中的美人。她在月下起舞，在权谋之间周旋，用一支舞把两个枭雄的命运轻轻拨动。'
+    },
+    {
+      id: 'lighthouse', name: '灯塔守·海伦', title: '长夜航标', rarity: 'red', origin: 'fiction', element: '日', cls: 'sun', role: 'support',
+      stats: { wis: 59, phy: 52, cha: 100, wil: 91, crf: 61, cou: 44, hrt: 100, lck: 63 },
+      quote: '灯亮着，船就会回来。',
+      bio: '海边小镇的灯塔管理员。她每天擦亮透镜，记下每一艘进出港的船，也替那些没有回来的人留着灯。'
+    },
+
+    /* ================= 橙 · 新增 3 ================= */
+    {
+      id: 'zhuangzi', name: '庄子', title: '逍遥游', rarity: 'orange', origin: 'history', element: '风', cls: 'wind', role: 'support',
+      stats: { wis: 61, phy: 57, cha: 96, wil: 74, crf: 55, cou: 46, hrt: 100, lck: 69 },
+      quote: '天地与我并生，万物与我为一。',
+      bio: '战国思想家。他梦见蝴蝶，也梦见自己；他把功名看作腐鼠，把自由看作北冥之鱼。'
+    },
+    {
+      id: 'guanyu', name: '关羽', title: '青龙偃月', rarity: 'orange', origin: 'history', element: '雷', cls: 'thunder', role: 'guard',
+      stats: { wis: 66, phy: 98, cha: 58, wil: 100, crf: 50, cou: 81, hrt: 61, lck: 44 },
+      quote: '玉可碎而不可改其白。',
+      bio: '三国名将。他提青龙偃月刀，过五关斩六将，把“义”字写得比刀锋还重。'
+    },
+    {
+      id: 'wang-zhaojun', name: '王昭君', title: '塞外琵琶', rarity: 'orange', origin: 'history', element: '月', cls: 'moon', role: 'support',
+      stats: { wis: 62, phy: 48, cha: 96, wil: 69, crf: 68, cou: 49, hrt: 100, lck: 66 },
+      quote: '琵琶声里，故乡很远。',
+      bio: '西汉宫女，远嫁匈奴。她在塞外的风里弹起琵琶，让一段和亲的历史多了一抹不肯散去的乡愁。'
+    },
+
+    /* ================= 黄 · 新增 3 ================= */
+    {
+      id: 'yue-fei', name: '岳飞', title: '精忠报国', rarity: 'yellow', origin: 'history', element: '雷', cls: 'thunder', role: 'guard',
+      stats: { wis: 55, phy: 100, cha: 52, wil: 100, crf: 42, cou: 81, hrt: 67, lck: 43 },
+      quote: '三十功名尘与土，八千里路云和月。',
+      bio: '南宋抗金名将。母亲在他背上刺下“精忠报国”，他把它写进每一次出征，也写进风波亭的遗憾。'
+    },
+    {
+      id: 'zheng-he', name: '郑和', title: '七下西洋', rarity: 'yellow', origin: 'history', element: '海', cls: 'sea', role: 'guard',
+      stats: { wis: 59, phy: 100, cha: 50, wil: 100, crf: 47, cou: 75, hrt: 62, lck: 47 },
+      quote: '宝船所至，皆是友邦。',
+      bio: '明代航海家。他率庞大船队七下西洋，把丝绸与瓷器带到远方，也把远方的故事带回故土。'
+    },
+    {
+      id: 'bisheng', name: '毕昇', title: '活字', rarity: 'yellow', origin: 'history', element: '日', cls: 'sun', role: 'sage',
+      stats: { wis: 100, phy: 46, cha: 65, wil: 64, crf: 96, cou: 56, hrt: 56, lck: 57 },
+      quote: '一字一印，天下文章可传。',
+      bio: '北宋发明家。他用胶泥刻字，一字一印，让书籍不再只能靠整版雕刻，也让知识走得更快。'
+    },
+
+    /* ================= 绿 · 新增 3 ================= */
+    {
+      id: 'star-postman', name: '星港邮差·阿星', title: '星际信使', rarity: 'green', origin: 'fiction', element: '星', cls: 'star', role: 'support',
+      stats: { wis: 52, phy: 46, cha: 87, wil: 77, crf: 55, cou: 39, hrt: 100, lck: 54 },
+      quote: '跨过三颗星，也要把信送到。',
+      bio: '往返于星港之间的年轻邮差。他的邮包里有跨越光年的家书，也有寄错地址的告白。'
+    },
+    {
+      id: 'iron-tooth', name: '拾荒者·铁牙', title: '荒原残响', rarity: 'green', origin: 'fiction', element: '雷', cls: 'thunder', role: 'guard',
+      stats: { wis: 52, phy: 88, cha: 53, wil: 92, crf: 44, cou: 78, hrt: 64, lck: 39 },
+      quote: '废土也有废土的规矩。',
+      bio: '在荒原上收集旧零件的拾荒者。他缺了一颗牙，却从不缺一顿饭给路过的孩子。'
+    },
+    {
+      id: 'xiaoye-lamp', name: '雾中灯·小夜', title: '提灯人', rarity: 'green', origin: 'fiction', element: '月', cls: 'moon', role: 'sage',
+      stats: { wis: 91, phy: 49, cha: 61, wil: 63, crf: 91, cou: 56, hrt: 50, lck: 49 },
+      quote: '雾里看不清路，就跟着灯走。',
+      bio: '在雾夜里替人引路的提灯少女。她从不问来客要去哪里，只把灯举得更高一点。'
+    },
+
+    /* ================= 青 · 新增 3 ================= */
+    {
+      id: 'lola', name: '藤蔓少女·萝拉', title: '森之低语', rarity: 'cyan', origin: 'fiction', element: '森', cls: 'forest', role: 'support',
+      stats: { wis: 56, phy: 43, cha: 76, wil: 67, crf: 59, cou: 43, hrt: 93, lck: 57 },
+      quote: '植物说话很慢，你要等。',
+      bio: '能与藤蔓交谈的少女。她走到哪里，花就开到哪里，枯死的树也会在她的歌声里再发一次芽。'
+    },
+    {
+      id: 'aya', name: '沙海舞者·阿娅', title: '日轮之舞', rarity: 'cyan', origin: 'fiction', element: '日', cls: 'sun', role: 'assault',
+      stats: { wis: 43, phy: 91, cha: 52, wil: 55, crf: 69, cou: 88, hrt: 44, lck: 52 },
+      quote: '太阳落山之前，舞不能停。',
+      bio: '沙漠商队里的舞者。她的裙摆扬起黄沙，脚步踩着日轮，传说她跳完一支舞，沙暴就会改道。'
+    },
+    {
+      id: 'cole', name: '深潜者·柯尔', title: '蓝洞回声', rarity: 'cyan', origin: 'fiction', element: '海', cls: 'sea', role: 'assault',
+      stats: { wis: 47, phy: 90, cha: 43, wil: 68, crf: 71, cou: 83, hrt: 40, lck: 52 },
+      quote: '越深的地方，越安静。',
+      bio: '独自下潜蓝洞的潜水员。他见过没有光的海沟，也听过鲸歌在岩壁上撞出的回声。'
+    },
+
+    /* ================= 蓝 · 新增 2 ================= */
+    {
+      id: 'xiaofeng', name: '风筝少年·小风', title: '追云', rarity: 'blue', origin: 'fiction', element: '风', cls: 'wind', role: 'assault',
+      stats: { wis: 40, phy: 79, cha: 43, wil: 58, crf: 65, cou: 92, hrt: 36, lck: 55 },
+      quote: '云跑得再快，也快不过线。',
+      bio: '总在屋顶放风筝的少年。他能借一阵风让纸鸢越过钟楼，也能借同一阵风，把坏心情放走。'
+    },
+    {
+      id: 'gear', name: '钟表匠·齿轮', title: '分秒之心', rarity: 'blue', origin: 'fiction', element: '雷', cls: 'thunder', role: 'sage',
+      stats: { wis: 84, phy: 48, cha: 51, wil: 65, crf: 82, cou: 49, hrt: 44, lck: 45 },
+      quote: '时间不会停，但可以被修好。',
+      bio: '老城钟表铺的匠人。他能让停摆的怀表重新走动，却修不好自己那只停在某个夏天的旧钟。'
+    },
+
+    /* ================= 紫 · 新增 2 ================= */
+    {
+      id: 'xinxiang', name: '火山厨娘·辛香', title: '熔岩灶台', rarity: 'purple', origin: 'fiction', element: '日', cls: 'sun', role: 'support',
+      stats: { wis: 51, phy: 42, cha: 71, wil: 69, crf: 49, cou: 40, hrt: 82, lck: 46 },
+      quote: '火候到了，心也就热了。',
+      bio: '在火山口开小馆子的厨娘。她用熔岩烤饼，用辣椒煮汤，客人抹着汗说，这是离地心最近的味道。'
+    },
+    {
+      id: 'motuan', name: '水墨画灵·墨团', title: '纸上山河', rarity: 'purple', origin: 'fiction', element: '月', cls: 'moon', role: 'support',
+      stats: { wis: 50, phy: 46, cha: 66, wil: 68, crf: 48, cou: 41, hrt: 83, lck: 48 },
+      quote: '一笔落下，山水就醒了。',
+      bio: '从古画里化形的小墨灵。它会在纸上打滚，把留白染成云，把不小心滴下的墨点变成一只飞鸟。'
     }
   ];
 })(window.Game = window.Game || {});

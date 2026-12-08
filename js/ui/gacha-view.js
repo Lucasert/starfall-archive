@@ -9,6 +9,7 @@
 
   /* 各稀有度登场特效配置：tier 控制光晕强度，mode 控制粒子运动方式 */
   var FX = {
+    diamond:{ tier: 5, mode: 'burst',   count: 30 },
     ur:     { tier: 4, mode: 'burst',   count: 18 },
     ssr:    { tier: 3, mode: 'burst',   count: 14 },
     sr:     { tier: 2, mode: 'orbit',   count: 10 },
@@ -56,9 +57,11 @@
 
   /* 高稀有度全屏闪光 */
   function flashScreen(overlay, rarity) {
-    var cls = rarity === 'ur' ? 'fx-flash-ur' : rarity === 'ssr' ? 'fx-flash-ssr' : '';
+    var cls = rarity === 'diamond' ? 'fx-flash-diamond'
+      : rarity === 'ur' ? 'fx-flash-ur'
+      : rarity === 'ssr' ? 'fx-flash-ssr' : '';
     if (!cls) return;
-    overlay.classList.remove('fx-flash-ur', 'fx-flash-ssr');
+    overlay.classList.remove('fx-flash-diamond', 'fx-flash-ur', 'fx-flash-ssr');
     void overlay.offsetWidth;
     overlay.classList.add(cls);
     timers.push(window.setTimeout(function () {
@@ -217,6 +220,7 @@
       flip.className = 'flip-card rarity-' + result.rarity + ' fx-tier-' + fx.tier + ' fx-mote-' + fx.mode;
       if (Game.R.isSrPlus(result.rarity)) flip.classList.add('is-sr-plus');
       if (result.rarity === 'ur') flip.classList.add('is-ur');
+      if (result.rarity === 'diamond') flip.classList.add('is-diamond');
       flip.style.setProperty('--delay', (index * 40) + 'ms');
       flip.appendChild(buildFx(fx));
 
@@ -316,7 +320,11 @@
     if (Game.R.isSrPlus(results[bestIndex].rarity)) {
       window.setTimeout(function () {
         if (!overlay.hidden) {
-          ui.toast(results[bestIndex].rarity === 'ur' ? 'UR 降临 · ' + results[bestIndex].card.name : 'SR 以上出现 · ' + results[bestIndex].card.name);
+          var bestRarity = results[bestIndex].rarity;
+          var bestName = results[bestIndex].card.name;
+          ui.toast(bestRarity === 'diamond' ? 'SUPER 钻石降临 · ' + bestName
+            : bestRarity === 'ur' ? 'UR 降临 · ' + bestName
+            : 'SR 以上出现 · ' + bestName);
         }
       }, base + bestIndex * 190 + 260);
     }
@@ -340,7 +348,8 @@
       '<p class="detail-bio" style="margin-top:14px">' +
         '· 连续 ' + CONFIG.pity.hardUr + ' 抽未获得 UR 时，第 ' + CONFIG.pity.hardUr + ' 抽必定为 UR。<br>' +
         '· 第 ' + CONFIG.pity.softStart + ' 抽起 UR 概率逐步提升，提升部分按比例从其他等级扣除。<br>' +
-        '· 连续 ' + CONFIG.pity.srGuarantee + ' 抽未获得 SR 及以上时，下一抽必定为 SR 及以上；十连同样保底 SR+。' +
+        '· 连续 ' + CONFIG.pity.srGuarantee + ' 抽未获得 SR 及以上时，下一抽必定为 SR 及以上；十连同样保底 SR+。<br>' +
+        '· SUPER 钻石「宇宙人」为独立超稀有等级，概率 ' + Game.R.get('diamond').weight + '%，抽中后重置 UR 保底。' +
       '</p>';
 
     ui.openModal(html, { label: '概率公示' });

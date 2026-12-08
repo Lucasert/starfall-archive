@@ -3,21 +3,21 @@
   'use strict';
 
   var CHAPTERS = [
-    { key: 1, name: '森语边境', main: 'forest', sub: 'sea', start: 900, end: 1500, boss: '千年树妖',
+    { key: 1, name: '森语边境', main: 'forest', sub: 'sea', start: 1100, end: 1800, boss: '千年树妖',
       desc: '雾气压低树梢，菌群在腐叶间呼吸。边境的古老守望者，正等待第一位闯入者。' },
-    { key: 2, name: '雷鸣荒原', main: 'thunder', sub: 'forest', start: 1700, end: 2300, boss: '雷霆泰坦',
+    { key: 2, name: '雷鸣荒原', main: 'thunder', sub: 'forest', start: 1950, end: 2750, boss: '雷霆泰坦',
       desc: '焦土之上，雷云整日不散。每一道落雷都在提醒：这里曾是巨人的战场。' },
-    { key: 3, name: '潮汐深渊', main: 'sea', sub: 'wind', start: 2400, end: 3000, boss: '沉海古龙',
+    { key: 3, name: '潮汐深渊', main: 'sea', sub: 'wind', start: 2900, end: 3700, boss: '沉海古龙',
       desc: '海面之下，光被压成细线。沉睡的古龙翻一次身，整片海域便改一次潮向。' },
-    { key: 4, name: '风暴之眼', main: 'wind', sub: 'star', start: 3100, end: 3700, boss: '风暴之王',
+    { key: 4, name: '风暴之眼', main: 'wind', sub: 'star', start: 3850, end: 4700, boss: '风暴之王',
       desc: '越靠近风暴中心，风反而越安静。王座悬在云层之上，俯瞰所有被吹散的航路。' },
-    { key: 5, name: '星骸回廊', main: 'star', sub: 'moon', start: 3800, end: 4400, boss: '蚀星虫母',
+    { key: 5, name: '星骸回廊', main: 'star', sub: 'moon', start: 4850, end: 5750, boss: '蚀星虫母',
       desc: '坠落的星骸排成走廊，虫母在星核深处筑巢，把光一点点啃成尘埃。' },
-    { key: 6, name: '永夜月宫', main: 'moon', sub: 'sun', start: 4500, end: 5000, boss: '缚月之影',
+    { key: 6, name: '永夜月宫', main: 'moon', sub: 'sun', start: 5900, end: 6850, boss: '缚月之影',
       desc: '月亮被影子捆住，宫阙永远停在午夜。这里没有日出，只有被反复推迟的黎明。' },
-    { key: 7, name: '烈日王座', main: 'sun', sub: 'thunder', start: 6000, end: 9600, boss: '灰烬巨像',
+    { key: 7, name: '烈日王座', main: 'sun', sub: 'thunder', start: 7000, end: 8100, boss: '灰烬巨像',
       desc: '太阳近得像一枚烙铁，王座由烧尽的王冠铸成。巨像坐在光里，等一场迟来的雪。' },
-    { key: 8, name: '星屑终焉', main: null, sub: null, start: 9650, end: 9850, boss: '星屑吞噬者',
+    { key: 8, name: '星屑终焉', main: null, sub: null, start: 8300, end: 9900, boss: '星屑吞噬者',
       desc: '所有属性的星屑汇成漩涡。路的尽头，吞噬者正把最后一颗星含在口中。' }
   ];
 

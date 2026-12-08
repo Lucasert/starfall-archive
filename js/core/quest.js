@@ -149,7 +149,7 @@
   }
 
   function stageEnemies(stage) {
-    var total = stage.recPower * 0.92;
+    var total = stage.recPower * (G.quest && G.quest.enemyPowerFactor ? G.quest.enemyPowerFactor : 0.92);
     var list = [];
     stage.enemies.forEach(function (ref) {
       var spec = scaledEnemy(ref.id, total * ref.share);

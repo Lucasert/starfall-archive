@@ -2,10 +2,11 @@
 (function (Game) {
   'use strict';
 
-  var RARITY_ORDER = ['ur', 'ssr', 'sr', 'red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple'];
+  var RARITY_ORDER = ['diamond', 'ur', 'ssr', 'sr', 'red', 'orange', 'yellow', 'green', 'cyan', 'blue', 'purple'];
 
   var RARITIES = {
-    ur:     { key: 'ur',     label: 'UR',  name: '传说', group: 'rare', weight: 0.6,  color: '#ffd86b' },
+    diamond: { key: 'diamond', label: 'SUPER', name: '钻石', group: 'rare', weight: 0.05, color: '#e9fbff' },
+    ur:     { key: 'ur',     label: 'UR',  name: '传说', group: 'rare', weight: 0.55, color: '#ffd86b' },
     ssr:    { key: 'ssr',    label: 'SSR', name: '史诗', group: 'rare', weight: 3.4,  color: '#ffc247' },
     sr:     { key: 'sr',     label: 'SR',  name: '稀有', group: 'rare', weight: 12,   color: '#c79cff' },
     red:    { key: 'red',    label: 'R',   name: '红',   group: 'common', weight: 8,  color: '#ff5f66' },
@@ -61,6 +62,7 @@
 
     /* 重复卡转星尘 */
     dust: {
+      diamond: 200,
       ur: 80,
       ssr: 40,
       sr: 20,
@@ -109,8 +111,8 @@
       maxStar: 5,
       /* 每星加成按实际卡池校准：保证「任意 R 卡 5★ > 任意 SR 卡 0★」 */
       starBonus: {
-        ur: 0.02, ssr: 0.025, sr: 0.03, red: 0.08, orange: 0.08,
-        yellow: 0.09, green: 0.09, cyan: 0.10, blue: 0.12, purple: 0.15
+        diamond: 0.08, ur: 0.02, ssr: 0.025, sr: 0.03, red: 0.10, orange: 0.10,
+        yellow: 0.10, green: 0.12, cyan: 0.12, blue: 0.12, purple: 0.16
       },
       /* 0→1、1→2 …… 4→5 的碎片消耗 */
       starShardCost: [1, 1, 2, 2, 3],
@@ -139,12 +141,19 @@
         floatMin: 0.95,
         floatMax: 1.05,
         baseCritDmg: 1.5,
-        assaultCritDmg: 1.75
+        assaultCritDmg: 1.75,
+        counterBonus: 1.55,
+        counterPenalty: 0.70
       },
       battle: {
         atbMax: 1000,
         turnLimit: 200,
         sabotageScale: 1.0
+      },
+
+      /* 闯关敌方强度：敌方总战力 = 关卡推荐战力 × enemyPowerFactor */
+      quest: {
+        enemyPowerFactor: 0.98
       },
 
       /* 奖励 */
@@ -195,7 +204,10 @@
       return r ? r.label : 'R';
     },
     isSrPlus: function (key) {
-      return key === 'ur' || key === 'ssr' || key === 'sr';
+      return key === 'diamond' || key === 'ur' || key === 'ssr' || key === 'sr';
+    },
+    isDiamond: function (key) {
+      return key === 'diamond';
     },
     order: function (key) {
       return RARITY_ORDER.indexOf(key);

@@ -10,7 +10,12 @@
   }
 
   function srPlusBaseSum() {
-    return (CONFIG.rarities.ur.weight + CONFIG.rarities.ssr.weight + CONFIG.rarities.sr.weight) / 100;
+    return (
+      CONFIG.rarities.diamond.weight +
+      CONFIG.rarities.ur.weight +
+      CONFIG.rarities.ssr.weight +
+      CONFIG.rarities.sr.weight
+    ) / 100;
   }
 
   /* 按区间累加判定，严格小于，避免浮点边界问题 */
@@ -43,6 +48,7 @@
     if (forceSrPlus) {
       var srSum = srPlusBaseSum();
       var entries = [
+        { key: 'diamond', w: rest * (CONFIG.rarities.diamond.weight / 100) / srSum },
         { key: 'ur', w: urProb },
         { key: 'ssr', w: rest * (CONFIG.rarities.ssr.weight / 100) / srSum },
         { key: 'sr', w: rest * (CONFIG.rarities.sr.weight / 100) / srSum }
@@ -72,7 +78,7 @@
   }
 
   function applyPity(pity, rarity) {
-    if (rarity === 'ur') pity.ur = 0;
+    if (rarity === 'ur' || rarity === 'diamond') pity.ur = 0;
     else pity.ur += 1;
 
     if (isSrPlus(rarity)) pity.sr = 0;

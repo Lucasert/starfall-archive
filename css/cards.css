@@ -1,4 +1,5 @@
 /* ============ 稀有度主题色 ============ */
+.rarity-diamond { --rc: var(--r-diamond); }
 .rarity-ur      { --rc: var(--r-ur); }
 .rarity-ssr     { --rc: var(--r-ssr); }
 .rarity-sr      { --rc: var(--r-sr); }
@@ -12,7 +13,6 @@
 
 /* ============ 卡面 ============ */
 .card {
-  --rc: var(--r-purple);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -210,6 +210,32 @@ button.card:hover .card-img {
 }
 
 /* 稀有度强化 */
+.rarity-diamond {
+  border-color: rgba(233, 251, 255, 0.95);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.55),
+    0 0 38px rgba(150, 235, 255, 0.5),
+    0 0 90px rgba(255, 170, 240, 0.22),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+}
+
+.rarity-diamond::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: 0;
+  border-radius: 17px;
+  padding: 2px;
+  background: conic-gradient(from 0deg, #ffffff, #8ef4ff, #b69bff, #ffb8ef, #fff6a8, #ffffff);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 1;
+  animation: spin-slow 3.6s linear infinite;
+  pointer-events: none;
+}
+
 .rarity-ur {
   border-color: rgba(255, 216, 107, 0.7);
   box-shadow:

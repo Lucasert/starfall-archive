@@ -76,8 +76,13 @@
   100% { box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 26px color-mix(in srgb, var(--rc) 16%, transparent); }
 }
 
-.flip-card.is-ur.is-flipped .card::before {
+.flip-card.is-ur.is-flipped .card::before,
+.flip-card.is-diamond.is-flipped .card::before {
   animation: spin-slow 4s linear infinite, ur-flash 1.4s ease-out 0.2s both;
+}
+
+.flip-card.is-diamond.is-flipped .card::before {
+  animation-duration: 2.6s, 1.4s;
 }
 
 @keyframes ur-flash {
@@ -86,7 +91,8 @@
   100% { opacity: 0.9; }
 }
 
-.flip-card.is-ur.is-flipped {
+.flip-card.is-ur.is-flipped,
+.flip-card.is-diamond.is-flipped {
   animation: ur-lift 1.6s cubic-bezier(0.22, 0.8, 0.3, 1) 0.2s both;
 }
 
@@ -352,6 +358,70 @@
     rgba(255, 192, 84, 0.25) 32%,
     transparent 66%);
   animation: fx-screen-flash 1.3s ease-out both;
+}
+
+.gacha-overlay.fx-flash-diamond::after {
+  background:
+    radial-gradient(circle at 50% 45%,
+      rgba(255, 255, 255, 1),
+      rgba(142, 244, 255, 0.62) 26%,
+      rgba(255, 184, 239, 0.28) 48%,
+      transparent 72%);
+  animation: fx-screen-flash 1.6s ease-out both;
+}
+
+/* ============ SUPER 钻石登场 ============ */
+.fx-tier-5 .fx-burst {
+  inset: -58%;
+}
+
+.flip-card.is-flipped.fx-tier-5 .flip-back {
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.85))
+    drop-shadow(0 0 72px rgba(142, 244, 255, 0.62))
+    drop-shadow(0 0 120px rgba(255, 184, 239, 0.38));
+}
+
+.fx-tier-5.is-flipped .fx-burst {
+  animation: fx-aura 1.5s cubic-bezier(0.22, 0.8, 0.3, 1) both,
+    fx-aura-breathe 2.6s ease-in-out 1.2s infinite;
+}
+
+.fx-tier-5 .fx-burst::after {
+  content: "";
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 24px rgba(142, 244, 255, 0.75), inset 0 0 24px rgba(255, 184, 239, 0.4);
+  opacity: 0;
+}
+
+.fx-tier-5.is-flipped .fx-burst::after {
+  animation: fx-ring 1.6s ease-out 0.1s both,
+    fx-ring 2s ease-out 0.8s both,
+    fx-ring 2.4s ease-out 1.6s both;
+}
+
+.fx-tier-5 .fx-burst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg,
+    rgba(255, 255, 255, 0.95) 0deg 1.4deg,
+    rgba(142, 244, 255, 0.8) 1.4deg 2.8deg,
+    rgba(182, 155, 255, 0.72) 2.8deg 4.2deg,
+    rgba(255, 184, 239, 0.72) 4.2deg 5.6deg,
+    transparent 5.6deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 24%, transparent 70%);
+  mask: radial-gradient(circle, #000 24%, transparent 70%);
+}
+
+.fx-tier-5.is-flipped .fx-burst::before {
+  animation: fx-rays 1.5s ease-out 0.08s both,
+    fx-rays-spin 9s linear 0.08s infinite;
 }
 
 @keyframes fx-screen-flash {

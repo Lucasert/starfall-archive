@@ -194,7 +194,8 @@
       }
 
       var relation = Game.classRelation(source.cls, target.cls);
-      var ratio = relation === 1 ? 1.3 : relation === -1 ? 0.8 : 1;
+      var ratio = relation === 1 ? CONFIG.gameplay.damage.counterBonus
+        : relation === -1 ? CONFIG.gameplay.damage.counterPenalty : 1;
       var crit = rng() * 100 < source.crit;
 
       var raw = source.atk * mult * (G.damage.defConst / (G.damage.defConst + target.def));
