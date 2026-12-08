@@ -110,6 +110,7 @@
       rarity: rarity,
       isNew: grant.isNew,
       dust: grant.dust,
+      shards: grant.shards || 0,
       count: grant.count
     };
   }

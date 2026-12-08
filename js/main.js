@@ -97,9 +97,9 @@
           '<span><h3>每日打卡</h3><p>' + (Game.signin.canClaim() ? '今日奖励还未领取' : '今日已打卡，明天再来') + '</p></span>' +
           '<span class="arrow" aria-hidden="true">›</span>' +
         '</button>' +
-        '<button class="quick-card is-cool" type="button" data-nav="settings">' +
-          '<span class="quick-icon" aria-hidden="true">⚙</span>' +
-          '<span><h3>设置与存档</h3><p>星尘兑换、存档导入导出</p></span>' +
+        '<button class="quick-card is-cool" type="button" data-nav="quest">' +
+          '<span class="quick-icon" aria-hidden="true">⚔</span>' +
+          '<span><h3>星屑闯关</h3><p>编队、养成、挑战 8 章 48 关</p></span>' +
           '<span class="arrow" aria-hidden="true">›</span>' +
         '</button>' +
       '</div>';
@@ -145,6 +145,10 @@
         '<div class="setting-row">' +
           '<div><h3>测试加券</h3><p>补充 10 张召唤券，方便连续抽卡测试</p></div>' +
           '<div class="ctrl"><button class="btn btn-sm" type="button" data-action="add-tickets">+10 券</button></div>' +
+        '</div>' +
+        '<div class="setting-row">' +
+          '<div><h3>测试养成资源</h3><p>补充 10 万星火与 100 星髓，方便体验升级、升星与技能</p></div>' +
+          '<div class="ctrl"><button class="btn btn-sm" type="button" data-action="add-growth">+资源</button></div>' +
         '</div>' +
         '<div class="setting-row">' +
           '<div><h3>存档导出</h3><p>复制存档 JSON，便于备份或换设备继续</p></div>' +
@@ -223,6 +227,16 @@
         state.addCurrency({ tickets: 10 });
         state.commit();
         ui.toast('已补充 10 张召唤券');
+        refresh();
+      });
+    }
+
+    var addGrowth = view.querySelector('[data-action="add-growth"]');
+    if (addGrowth) {
+      addGrowth.addEventListener('click', function () {
+        state.addCurrency({ xp: 100000, essence: 100 });
+        state.commit();
+        ui.toast('已补充 10 万星火与 100 星髓');
         refresh();
       });
     }
@@ -369,6 +383,9 @@
         break;
       case 'signin':
         ui.signinView.render();
+        break;
+      case 'quest':
+        ui.questView.render();
         break;
       case 'settings':
         renderSettings();

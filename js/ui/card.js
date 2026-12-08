@@ -13,6 +13,10 @@
     return CONFIG.thumbDir + card.id + CONFIG.thumbExt;
   }
 
+  function enemyThumbUrl(id) {
+    return CONFIG.enemyThumbDir + id + CONFIG.enemyExt;
+  }
+
   function rarityBadge(card) {
     var r = Game.R.get(card.rarity);
     return r.group === 'rare' ? r.label : r.name;
@@ -86,10 +90,12 @@
     }
 
     if (!locked) {
+      var clsInfo = Game.classOf(card);
       var element = document.createElement('span');
       element.className = 'card-element';
-      element.textContent = card.element;
-      element.title = '属性：' + card.element;
+      element.textContent = clsInfo.label;
+      element.title = '战斗属性：' + clsInfo.label + '（领域：' + card.element + '）';
+      element.style.setProperty('--cls-color', clsInfo.color);
       media.appendChild(element);
     }
 
@@ -103,6 +109,16 @@
     titleEl.textContent = locked ? '尚未相遇' : card.title;
     meta.appendChild(nameEl);
     meta.appendChild(titleEl);
+
+    if (!locked && opts.growth) {
+      var stats = Game.growth.unitStats(card.id);
+      if (stats) {
+        var growthEl = document.createElement('p');
+        growthEl.className = 'card-growth';
+        growthEl.textContent = '★' + stats.star + ' · Lv.' + stats.level + ' · 战力 ' + stats.power;
+        meta.appendChild(growthEl);
+      }
+    }
 
     el.appendChild(media);
     el.appendChild(meta);
@@ -324,6 +340,7 @@
   function openDetail(card) {
     var R = Game.R.get(card.rarity);
     var owned = Game.state.ownCount(card.id);
+    var clsInfo = Game.classOf(card);
 
     var wrap = document.createElement('div');
     wrap.className = 'detail rarity-' + card.rarity;
@@ -379,7 +396,8 @@
     }
 
     facts.appendChild(fact('来源', card.origin === 'history' ? '历史名人' : '虚构角色'));
-    facts.appendChild(fact('属性', card.element));
+    facts.appendChild(fact('战斗属性', clsInfo.label));
+    facts.appendChild(fact('领域', card.element));
     facts.appendChild(fact('持有', owned > 0 ? owned + ' 张' : '未获得'));
 
     info.appendChild(rarity);
@@ -395,7 +413,21 @@
     var statsSection = buildStats(card);
     if (statsSection) wrap.appendChild(statsSection);
 
+    if (owned > 0 && Game.growthView) {
+      var growthSection = Game.growthView.create(card, function () {
+        if (Game.ui.collectionView && Game.ui.collectionView.render) {
+          Game.ui.collectionView.render();
+        }
+        openDetail(card);
+      });
+      if (growthSection) wrap.appendChild(growthSection);
+    }
+
+    var panel = document.querySelector('#modal .modal-panel');
+    var scrollTop = panel ? panel.scrollTop : 0;
     ui.openModal(wrap, { label: card.name + ' 详情' });
+    var nextPanel = document.querySelector('#modal .modal-panel');
+    if (nextPanel && scrollTop) nextPanel.scrollTop = scrollTop;
   }
 
   ui.card = {
@@ -403,6 +435,7 @@
     openDetail: openDetail,
     portraitUrl: portraitUrl,
     thumbUrl: thumbUrl,
+    enemyThumbUrl: enemyThumbUrl,
     rarityBadge: rarityBadge
   };
 })(window.Game = window.Game || {});

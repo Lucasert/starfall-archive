@@ -169,9 +169,18 @@ button.card:hover .card-img {
   height: 24px;
   border-radius: 50%;
   font-size: 11px;
-  color: color-mix(in srgb, var(--rc) 80%, white);
+  color: color-mix(in srgb, var(--cls-color, var(--rc)) 80%, white);
   background: rgba(5, 8, 16, 0.6);
-  border: 1px solid color-mix(in srgb, var(--rc) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cls-color, var(--rc)) 45%, transparent);
+}
+
+.card-growth {
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* 高光扫过 */

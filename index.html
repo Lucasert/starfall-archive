@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/cards.css">
   <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/battle.css">
   <link rel="stylesheet" href="css/animations.css">
 </head>
 <body>
@@ -33,6 +34,7 @@
 
     <main class="stage" id="stage">
       <section class="view" id="view-home" data-view="home"></section>
+      <section class="view" id="view-quest" data-view="quest"></section>
       <section class="view" id="view-gacha" data-view="gacha"></section>
       <section class="view" id="view-collection" data-view="collection"></section>
       <section class="view" id="view-signin" data-view="signin"></section>
@@ -42,6 +44,9 @@
     <nav class="tabbar" id="tabbar" aria-label="主导航">
       <button class="tab is-active" type="button" data-nav="home">
         <span class="tab-icon" aria-hidden="true">⌂</span><span class="tab-label">首页</span>
+      </button>
+      <button class="tab" type="button" data-nav="quest">
+        <span class="tab-icon" aria-hidden="true">⚔</span><span class="tab-label">闯关</span>
       </button>
       <button class="tab" type="button" data-nav="gacha">
         <span class="tab-icon" aria-hidden="true">✦</span><span class="tab-label">召唤</span>
@@ -62,19 +67,30 @@
   <div class="toasts" id="toasts" aria-live="polite"></div>
   <div class="modal" id="modal" hidden></div>
   <div class="gacha-overlay" id="gacha-overlay" hidden></div>
+  <div class="battle-overlay" id="battle-overlay" hidden></div>
 
   <!-- 传统 script 方式加载，保证 file:// 双击可用（顺序不可调整） -->
   <script src="js/data/config.js"></script>
   <script src="js/data/cards.js"></script>
+  <script src="js/data/classes.js"></script>
+  <script src="js/data/items.js"></script>
+  <script src="js/data/enemies.js"></script>
+  <script src="js/data/stages.js"></script>
   <script src="js/core/save.js"></script>
   <script src="js/core/state.js"></script>
   <script src="js/core/signin.js"></script>
   <script src="js/core/gacha.js"></script>
+  <script src="js/core/growth.js"></script>
+  <script src="js/core/battle.js"></script>
+  <script src="js/core/quest.js"></script>
   <script src="js/ui/toast.js"></script>
   <script src="js/ui/card.js"></script>
   <script src="js/ui/gacha-view.js"></script>
   <script src="js/ui/collection-view.js"></script>
   <script src="js/ui/signin-view.js"></script>
+  <script src="js/ui/growth-view.js"></script>
+  <script src="js/ui/quest-view.js"></script>
+  <script src="js/ui/battle-view.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

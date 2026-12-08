@@ -7,6 +7,7 @@
   var state = Game.state;
 
   var activeFilter = 'all';
+  var activeClass = 'all';
 
   function rarityTitle(key) {
     var r = Game.R.get(key);
@@ -14,6 +15,7 @@
   }
 
   function matchesFilter(card, owned) {
+    if (activeClass !== 'all' && Game.classOf(card).key !== activeClass) return false;
     if (activeFilter === 'owned') return owned;
     if (activeFilter === 'locked') return !owned;
     if (activeFilter === 'all') return true;
@@ -42,6 +44,15 @@
         '" type="button" data-filter="' + chip.key + '">' + chip.label + '</button>';
     }).join('');
 
+    var classChips = [{ key: 'all', label: '全部属性' }].concat(Game.CLASSES.map(function (cls) {
+      return { key: cls.key, label: cls.label, color: cls.color };
+    }));
+    var classChipHtml = classChips.map(function (chip) {
+      var style = chip.color ? ' style="--cls-color:' + chip.color + '"' : '';
+      return '<button class="chip chip-cls' + (activeClass === chip.key ? ' is-active' : '') +
+        '" type="button" data-class-filter="' + chip.key + '"' + style + '>' + chip.label + '</button>';
+    }).join('');
+
     view.innerHTML =
       '<div class="collection-head">' +
         '<div class="progress-wrap">' +
@@ -50,7 +61,8 @@
         '</div>' +
         '<span class="tag">共 ' + total + ' 位角色</span>' +
       '</div>' +
-      '<div class="filter-row">' + chipHtml + '</div>';
+      '<div class="filter-row">' + chipHtml + '</div>' +
+      '<div class="filter-row filter-row-cls">' + classChipHtml + '</div>';
 
     var body = document.createElement('div');
     var visibleCount = 0;
@@ -92,6 +104,7 @@
           locked: locked,
           ownedCount: owned,
           thumb: true,
+          growth: !locked,
           interactive: !locked
         }));
       });
@@ -113,6 +126,13 @@
     view.querySelectorAll('[data-filter]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         activeFilter = btn.getAttribute('data-filter');
+        render();
+      });
+    });
+
+    view.querySelectorAll('[data-class-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeClass = btn.getAttribute('data-class-filter');
         render();
       });
     });

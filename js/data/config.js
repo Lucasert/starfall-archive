@@ -21,8 +21,8 @@
 
   Game.CONFIG = {
     gameName: '星屑图鉴',
-    version: '1.0.0',
-    schemaVersion: 1,
+    version: '2.0.0',
+    schemaVersion: 2,
     saveKey: 'stardust-archive-save-v1',
 
     /* 立绘资源路径：assets/portraits/<id><ext>，缺图自动降级为渐变卡面 */
@@ -30,6 +30,9 @@
     portraitExt: '.jpg',
     thumbDir: 'assets/thumbs/',
     thumbExt: '.jpg',
+    enemyDir: 'assets/enemies/',
+    enemyThumbDir: 'assets/enemy-thumbs/',
+    enemyExt: '.jpg',
 
     /* 概率与保底 */
     rarities: RARITIES,
@@ -98,7 +101,71 @@
     ],
 
     /* 首页展示的卡池代表角色 */
-    featuredIds: ['li-bai', 'da-vinci', 'wu-zetian', 'einstein']
+    featuredIds: ['li-bai', 'da-vinci', 'wu-zetian', 'einstein'],
+
+    /* ============ 养成与闯关玩法 ============ */
+    gameplay: {
+      /* 星级 */
+      maxStar: 5,
+      /* 每星加成按实际卡池校准：保证「任意 R 卡 5★ > 任意 SR 卡 0★」 */
+      starBonus: {
+        ur: 0.02, ssr: 0.025, sr: 0.03, red: 0.08, orange: 0.08,
+        yellow: 0.09, green: 0.09, cyan: 0.10, blue: 0.12, purple: 0.15
+      },
+      /* 0→1、1→2 …… 4→5 的碎片消耗 */
+      starShardCost: [1, 1, 2, 2, 3],
+
+      /* 等级 */
+      baseLevelCap: 50,
+      levelCapPerStar: 10,
+      levelCostFactor: 5,
+
+      /* 技能 */
+      skillMax: 5,
+      skillEssenceBase: 2,
+      skillLevelReq: 15,
+
+      /* 战斗 */
+      rage: {
+        start: 40,
+        bossStart: 100,
+        max: 100,
+        attackGain: 25,
+        hitGain: 12,
+        healGain: 15
+      },
+      damage: {
+        defConst: 300,
+        floatMin: 0.95,
+        floatMax: 1.05,
+        baseCritDmg: 1.5,
+        assaultCritDmg: 1.75
+      },
+      battle: {
+        atbMax: 1000,
+        turnLimit: 200,
+        sabotageScale: 1.0
+      },
+
+      /* 奖励 */
+      rewards: {
+        firstXpFactor: 8,
+        chestStars: [12, 15, 18],
+        chestEssence: [6, 8, 10],
+        eliteArtifactChance: 0.15,
+        eliteArtifactPity: 8,
+        bossArtifactChance: 0.35,
+        bossArtifactPity: 5,
+        bossTier2Chance: 0.2
+      },
+
+      /* 无尽回廊 */
+      endless: {
+        basePower: 2600,
+        growth: 1.06,
+        artifactEvery: 3
+      }
+    }
   };
 
   /* 八维能力：数组顺序即雷达图轴顺序 */

@@ -139,7 +139,7 @@
         srTicketHtml +
       '</div>' +
       '<div class="pity-panel panel">' + pityHtml() + '</div>' +
-      '<p class="gacha-note">重复获得的角色将转化为星尘，100 星尘可在设置页兑换 1 张召唤券。</p>';
+      '<p class="gacha-note">重复获得的角色将转化为星尘与升星碎片，100 星尘可在设置页兑换 1 张召唤券。</p>';
 
     view.querySelectorAll('[data-pull]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -186,6 +186,7 @@
 
     var newCount = results.filter(function (r) { return r.isNew; }).length;
     var dustGain = results.reduce(function (sum, r) { return sum + (r.dust || 0); }, 0);
+    var shardGain = results.reduce(function (sum, r) { return sum + (r.shards || 0); }, 0);
     var bestIndex = 0;
     var bestOrder = 999;
     results.forEach(function (r, i) {
@@ -202,7 +203,8 @@
       '<h2>召唤结果</h2>' +
       '<p>' + results.length + ' 次召唤' +
       (newCount > 0 ? ' · 新角色 ' + newCount : '') +
-      (dustGain > 0 ? ' · 星尘 +' + dustGain : '') + '</p>';
+      (dustGain > 0 ? ' · 星尘 +' + dustGain : '') +
+      (shardGain > 0 ? ' · 碎片 +' + shardGain : '') + '</p>';
 
     var grid = document.createElement('div');
     grid.className = 'result-grid';
